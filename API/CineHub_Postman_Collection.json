@@ -1,0 +1,899 @@
+{
+	"info": {
+		"_postman_id": "cinehub-api-collection",
+		"name": "CinéHub API - Film Catalog Management",
+		"description": "Complete REST API collection for CinéHub film catalog management system. Includes endpoints for Films, Directors, and Categories with CRUD operations, search, and statistics.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080/cinehub/api",
+			"type": "string"
+		},
+		{
+			"key": "filmId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "directorId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "categoryId",
+			"value": "1",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Categories",
+			"item": [
+				{
+					"name": "Get All Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories"]
+						},
+						"description": "Retrieve all categories in the system"
+					}
+				},
+				{
+					"name": "Get Category By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/{{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "{{categoryId}}"]
+						},
+						"description": "Retrieve a specific category by its ID"
+					}
+				},
+				{
+					"name": "Create Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Action\",\n  \"description\": \"Action movies with intense sequences and high energy\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories"]
+						},
+						"description": "Create a new category"
+					}
+				},
+				{
+					"name": "Update Category",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Action & Adventure\",\n  \"description\": \"Action and adventure movies with thrilling sequences\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/categories/{{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "{{categoryId}}"]
+						},
+						"description": "Update an existing category"
+					}
+				},
+				{
+					"name": "Delete Category",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/{{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "{{categoryId}}"]
+						},
+						"description": "Delete a category (only if no films are associated)"
+					}
+				},
+				{
+					"name": "Search Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/search?term=action",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "search"],
+							"query": [
+								{
+									"key": "term",
+									"value": "action"
+								}
+							]
+						},
+						"description": "Search categories by name"
+					}
+				},
+				{
+					"name": "Get Categories With Films",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/with-films",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "with-films"]
+						},
+						"description": "Get only categories that have associated films"
+					}
+				},
+				{
+					"name": "Get Empty Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/empty",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "empty"]
+						},
+						"description": "Get categories with no associated films"
+					}
+				},
+				{
+					"name": "Get Film Count in Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/{{categoryId}}/film-count",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "{{categoryId}}", "film-count"]
+						},
+						"description": "Get the count of films in a specific category"
+					}
+				},
+				{
+					"name": "Get Total Categories Count",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/count",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "count"]
+						},
+						"description": "Get total number of categories"
+					}
+				}
+			],
+			"description": "Endpoints for managing film categories/genres"
+		},
+		{
+			"name": "Directors",
+			"item": [
+				{
+					"name": "Get All Directors",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/directors",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors"]
+						},
+						"description": "Retrieve all directors in the system"
+					}
+				},
+				{
+					"name": "Get Director By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/directors/{{directorId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors", "{{directorId}}"]
+						},
+						"description": "Retrieve a specific director by their ID"
+					}
+				},
+				{
+					"name": "Create Director",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Christopher\",\n  \"lastName\": \"Nolan\",\n  \"nationality\": \"British-American\",\n  \"birthDate\": \"1970-07-30\",\n  \"biography\": \"Christopher Nolan is a British-American film director, producer, and screenwriter known for his distinctive filmmaking style.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/directors",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors"]
+						},
+						"description": "Create a new director"
+					}
+				},
+				{
+					"name": "Update Director",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Christopher\",\n  \"lastName\": \"Nolan\",\n  \"nationality\": \"British-American\",\n  \"birthDate\": \"1970-07-30\",\n  \"biography\": \"Christopher Nolan is an acclaimed British-American film director, producer, and screenwriter.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/directors/{{directorId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors", "{{directorId}}"]
+						},
+						"description": "Update an existing director"
+					}
+				},
+				{
+					"name": "Delete Director",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/directors/{{directorId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors", "{{directorId}}"]
+						},
+						"description": "Delete a director (only if no films are associated)"
+					}
+				},
+				{
+					"name": "Search Directors",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/directors/search?term=nolan",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors", "search"],
+							"query": [
+								{
+									"key": "term",
+									"value": "nolan"
+								}
+							]
+						},
+						"description": "Search directors by first or last name"
+					}
+				},
+				{
+					"name": "Get Directors By Nationality",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/directors/nationality/American",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors", "nationality", "American"]
+						},
+						"description": "Get directors filtered by nationality"
+					}
+				},
+				{
+					"name": "Get Directors By Birth Date Range",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/directors/birth-date?start=1960-01-01&end=1980-12-31",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors", "birth-date"],
+							"query": [
+								{
+									"key": "start",
+									"value": "1960-01-01"
+								},
+								{
+									"key": "end",
+									"value": "1980-12-31"
+								}
+							]
+						},
+						"description": "Get directors born within a date range"
+					}
+				},
+				{
+					"name": "Get Directors With Films",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/directors/with-films",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors", "with-films"]
+						},
+						"description": "Get only directors who have directed films"
+					}
+				},
+				{
+					"name": "Get Directors Without Films",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/directors/without-films",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors", "without-films"]
+						},
+						"description": "Get directors with no films in the database"
+					}
+				},
+				{
+					"name": "Get Top Directors",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/directors/top",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors", "top"]
+						},
+						"description": "Get directors ordered by number of films directed"
+					}
+				},
+				{
+					"name": "Get Film Count for Director",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/directors/{{directorId}}/film-count",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors", "{{directorId}}", "film-count"]
+						},
+						"description": "Get the count of films directed by a specific director"
+					}
+				},
+				{
+					"name": "Get Total Directors Count",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/directors/count",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors", "count"]
+						},
+						"description": "Get total number of directors"
+					}
+				}
+			],
+			"description": "Endpoints for managing film directors"
+		},
+		{
+			"name": "Films",
+			"item": [
+				{
+					"name": "Get All Films",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films",
+							"host": ["{{baseUrl}}"],
+							"path": ["films"]
+						},
+						"description": "Retrieve all films in the system"
+					}
+				},
+				{
+					"name": "Get Film By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/{{filmId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "{{filmId}}"]
+						},
+						"description": "Retrieve a specific film by its ID"
+					}
+				},
+				{
+					"name": "Create Film",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"film\": {\n    \"title\": \"Inception\",\n    \"releaseYear\": 2010,\n    \"duration\": 148,\n    \"synopsis\": \"A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.\",\n    \"rating\": 8.8\n  },\n  \"directorId\": 1,\n  \"categoryId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/films",
+							"host": ["{{baseUrl}}"],
+							"path": ["films"]
+						},
+						"description": "Create a new film with director and category"
+					}
+				},
+				{
+					"name": "Update Film",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"film\": {\n    \"title\": \"Inception\",\n    \"releaseYear\": 2010,\n    \"duration\": 148,\n    \"synopsis\": \"A mind-bending thriller about dream manipulation and corporate espionage.\",\n    \"rating\": 8.9\n  },\n  \"directorId\": 1,\n  \"categoryId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/films/{{filmId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "{{filmId}}"]
+						},
+						"description": "Update an existing film"
+					}
+				},
+				{
+					"name": "Delete Film",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/{{filmId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "{{filmId}}"]
+						},
+						"description": "Delete a film"
+					}
+				},
+				{
+					"name": "Search Films",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/search?term=inception",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "search"],
+							"query": [
+								{
+									"key": "term",
+									"value": "inception"
+								}
+							]
+						},
+						"description": "Search films by title or synopsis"
+					}
+				},
+				{
+					"name": "Get Films By Title",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/title/inception",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "title", "inception"]
+						},
+						"description": "Get films by title (case insensitive, partial match)"
+					}
+				},
+				{
+					"name": "Get Films By Year",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/year/2010",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "year", "2010"]
+						},
+						"description": "Get films released in a specific year"
+					}
+				},
+				{
+					"name": "Get Films By Year Range",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/year-range?start=2010&end=2020",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "year-range"],
+							"query": [
+								{
+									"key": "start",
+									"value": "2010"
+								},
+								{
+									"key": "end",
+									"value": "2020"
+								}
+							]
+						},
+						"description": "Get films released within a year range"
+					}
+				},
+				{
+					"name": "Get Films By Director",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/director/{{directorId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "director", "{{directorId}}"]
+						},
+						"description": "Get all films by a specific director"
+					}
+				},
+				{
+					"name": "Get Films By Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/category/{{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "category", "{{categoryId}}"]
+						},
+						"description": "Get all films in a specific category"
+					}
+				},
+				{
+					"name": "Get Films By Category Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/category-name/Action",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "category-name", "Action"]
+						},
+						"description": "Get films by category name"
+					}
+				},
+				{
+					"name": "Get Films By Director And Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/director/{{directorId}}/category/{{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "director", "{{directorId}}", "category", "{{categoryId}}"]
+						},
+						"description": "Get films filtered by both director and category"
+					}
+				},
+				{
+					"name": "Get Films By Minimum Rating",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/rating?min=8.0",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "rating"],
+							"query": [
+								{
+									"key": "min",
+									"value": "8.0"
+								}
+							]
+						},
+						"description": "Get films with rating equal to or above minimum"
+					}
+				},
+				{
+					"name": "Get Films By Rating Range",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/rating?min=7.0&max=9.0",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "rating"],
+							"query": [
+								{
+									"key": "min",
+									"value": "7.0"
+								},
+								{
+									"key": "max",
+									"value": "9.0"
+								}
+							]
+						},
+						"description": "Get films within a rating range"
+					}
+				},
+				{
+					"name": "Get Top Rated Films",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/top-rated",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "top-rated"]
+						},
+						"description": "Get films ordered by rating (highest first)"
+					}
+				},
+				{
+					"name": "Get Recent Films",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/recent?year=2020",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "recent"],
+							"query": [
+								{
+									"key": "year",
+									"value": "2020"
+								}
+							]
+						},
+						"description": "Get films released from a specific year onwards"
+					}
+				},
+				{
+					"name": "Get Films Ordered By Year",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/by-year",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "by-year"]
+						},
+						"description": "Get all films ordered by release year (oldest first)"
+					}
+				},
+				{
+					"name": "Get Unrated Films",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/unrated",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "unrated"]
+						},
+						"description": "Get films that have no rating assigned"
+					}
+				},
+				{
+					"name": "Get Average Rating (All Films)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/average-rating",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "average-rating"]
+						},
+						"description": "Get the average rating across all films"
+					}
+				},
+				{
+					"name": "Get Average Rating By Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/average-rating/category/{{categoryId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "average-rating", "category", "{{categoryId}}"]
+						},
+						"description": "Get the average rating for films in a specific category"
+					}
+				},
+				{
+					"name": "Get Total Films Count",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/count",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "count"]
+						},
+						"description": "Get total number of films in the database"
+					}
+				}
+			],
+			"description": "Endpoints for managing films with comprehensive search and filtering"
+		},
+		{
+			"name": "Test Workflow",
+			"item": [
+				{
+					"name": "1. Create Action Category",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"categoryId\", jsonData.idCategory);",
+									"    pm.test(\"Category created successfully\", function () {",
+									"        pm.expect(jsonData.name).to.eql(\"Action\");",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Action\",\n  \"description\": \"Action and adventure films\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories"]
+						}
+					}
+				},
+				{
+					"name": "2. Create Director (Christopher Nolan)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"directorId\", jsonData.idDirector);",
+									"    pm.test(\"Director created successfully\", function () {",
+									"        pm.expect(jsonData.lastName).to.eql(\"Nolan\");",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Christopher\",\n  \"lastName\": \"Nolan\",\n  \"nationality\": \"British-American\",\n  \"birthDate\": \"1970-07-30\",\n  \"biography\": \"Acclaimed filmmaker known for complex narratives\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/directors",
+							"host": ["{{baseUrl}}"],
+							"path": ["directors"]
+						}
+					}
+				},
+				{
+					"name": "3. Create Film (Inception)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"filmId\", jsonData.idFilm);",
+									"    pm.test(\"Film created successfully\", function () {",
+									"        pm.expect(jsonData.title).to.eql(\"Inception\");",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"film\": {\n    \"title\": \"Inception\",\n    \"releaseYear\": 2010,\n    \"duration\": 148,\n    \"synopsis\": \"A mind-bending thriller about dreams\",\n    \"rating\": 8.8\n  },\n  \"directorId\": \"{{directorId}}\",\n  \"categoryId\": \"{{categoryId}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/films",
+							"host": ["{{baseUrl}}"],
+							"path": ["films"]
+						}
+					}
+				},
+				{
+					"name": "4. Verify Film Created",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/{{filmId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "{{filmId}}"]
+						}
+					}
+				},
+				{
+					"name": "5. Search for Film",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/search?term=inception",
+							"host": ["{{baseUrl}}"],
+							"path": ["films", "search"],
+							"query": [
+								{
+									"key": "term",
+									"value": "inception"
+								}
+							]
+						}
+					}
+				}
+			],
+			"description": "A complete test workflow to create and verify data"
+		}
+	]
+}

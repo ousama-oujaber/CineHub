@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  tomcat:
+    image: tomcat:10.1-jdk17
+    container_name: cinehub-tomcat
+    ports:
+      - "8080:8080"
+    environment:
+      - CATALINA_OPTS=-Duser.timezone=UTC
+    depends_on:
+      - db
+    volumes:
+      - ./target/cinehub.war:/usr/local/tomcat/webapps/cinehub.war
+    networks:
+      - cinehub-network
+
+  db:
+    image: mysql:8.1
+    container_name: cinehub-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cinehub_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - cinehub-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: cinehub-phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+      PMA_ARBITRARY: 1
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+    networks:
+      - cinehub-network
+
+volumes:
+  db_data:
+    driver: local
+
+networks:
+  cinehub-network:
+    driver: bridge
