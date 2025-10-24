@@ -268,7 +268,7 @@ mvn spring:run
 
 ## 👥 Contributors
 
-* **Developer:** Usama
+* **Developer:** Ousama
 * **Frameworks:** Spring Core, Spring MVC
 * **Database:** MySQL
 * **Version Control:** GitHub
